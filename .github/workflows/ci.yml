@@ -1,0 +1,24 @@
+name: CI
+on:
+  pull_request:
+  push:
+    branches: [main]
+permissions:
+  contents: read
+  packages: read
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    env:
+      NODE_AUTH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+      EXPO_PUBLIC_API_URL: ${{ vars.API_URL }}
+      EXPO_PUBLIC_COGNITO_DOMAIN: ${{ vars.COGNITO_DOMAIN }}
+      EXPO_PUBLIC_COGNITO_CLIENT_ID: ${{ vars.COGNITO_MOBILE_CLIENT_ID }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: { node-version: 22 }
+      - run: npm install
+      - run: npm run typecheck
+      # Bundles the JavaScript for Android to catch import and config errors without a native build.
+      - run: npx expo export --platform android --output-dir /tmp/expo-out
