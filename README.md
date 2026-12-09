@@ -10,12 +10,17 @@ React Native app for Landlord Dashboard, built with Expo (SDK 58) and Expo Route
 
 ## Run locally
 
+Start the API first (`pnpm dev:local` in landlord-dashboard-api), then:
+
 ```sh
-cp .env.example .env         # fill in from the dev stack outputs in landlord-dashboard-infra
-export NODE_AUTH_TOKEN=...   # GitHub token with read:packages
+export NODE_AUTH_TOKEN=ghp_...   # GitHub token with read:packages
+cp .env.example .env             # set EXPO_PUBLIC_API_URL to your computer's network IP
 npm install
-npx expo start
+npx expo start                   # scan the QR code with Expo Go, or press i / a for a simulator
 ```
+
+With `EXPO_PUBLIC_AUTH_MODE=local` the app skips Cognito and signs in as the API's sample user
+(development builds only).
 
 Use `npx expo install <package>` to add Expo-compatible versions of native packages.
 

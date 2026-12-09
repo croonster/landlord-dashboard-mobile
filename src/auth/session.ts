@@ -45,8 +45,12 @@ export const exchangeCode = async (code: string, codeVerifier: string) => {
   });
 };
 
+/** "local" talks to an API started with AUTH_MODE=local; no Cognito needed. Development builds only. */
+export const isLocalAuth = __DEV__ && process.env.EXPO_PUBLIC_AUTH_MODE === "local";
+
 /** Returns a valid access token, refreshing it if it expires within a minute. */
 export const getAccessToken = async (): Promise<string | null> => {
+  if (isLocalAuth) return "local-dev";
   const raw = await SecureStore.getItemAsync(KEY);
   if (!raw) return null;
   const tokens = JSON.parse(raw) as StoredTokens;
